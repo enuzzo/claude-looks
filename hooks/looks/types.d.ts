@@ -8,6 +8,8 @@ export type Look = {
   /** What `/look <id>` takes: lowercase letters, digits and hyphens. */
   id: string
   label: string
+  /** Where the list puts it: `editor` for the themes borrowed from code editors; absent, the scenes. */
+  family?: 'editor'
   description: string
   /** The contrast lines `makeColors` returned for this look's palette. */
   problems: readonly string[]

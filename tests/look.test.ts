@@ -99,8 +99,11 @@ test('/look draws a small picture beside each look on the apps, and the button s
   const buttons = await ui.findAll({ type: 'Button' })
   // one button more than pictures: off has none
   expect(pictures.length).toBe(buttons.length - 1)
-  await ui.press({ key: 'acid' })
-  expect(seen.store.get('look')).toBe('acid')
+  // one from each part of the list: a scene, an editor theme
+  for (const id of ['acid', 'dracula']) {
+    await ui.press({ key: id })
+    expect(seen.store.get('look')).toBe(id)
+  }
   await ui.unmount()
 })
 

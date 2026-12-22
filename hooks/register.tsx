@@ -165,6 +165,14 @@ async function storedLook($: EngineInterface) {
 // The description up to its first colon or full stop: one line beside a small picture.
 const shortOf = (look: Look) => look.description.split(/[:.](?:\s|$)/)[0] ?? look.description
 
+// The list in two parts: the scenes, then the themes borrowed from code editors.
+const GROUPS = [
+  { title: 'Scenes', looks: LOOKS.filter(look => look.family === undefined) },
+  { title: 'Editor themes', looks: LOOKS.filter(look => look.family === 'editor') },
+]
+const rowsOf = (looks: readonly Look[], columns: number) =>
+  Array.from({ length: Math.ceil(looks.length / columns) }, (_, i) => looks.slice(i * columns, (i + 1) * columns))
+
 function listText(worn: string) {
   const lines = LOOKS.map(look => `${look.id === worn ? '▸' : ' '} ${look.id} — ${look.description}`)
   lines.push(`${worn === OFF ? '▸' : ' '} off — the app’s own look`)
@@ -239,15 +247,26 @@ export const register: Register = on => {
       const { Svg } = $.ui.resolve(e)
 
       if (args !== PREVIEW) {
+        // two side by side where there is room, one on a phone
+        const columns = e.surface === 'desktop' ? 2 : 1
         return (
           <Box flexDirection="column" gap={1}>
-            {LOOKS.map(look => (
-              <Box key={look.id} flexDirection="row" alignItems="center" gap={2}>
-                <Svg source={thumbCard(look, look.id === worn)} alt={look.label} width={128} height={72} />
-                <Box flexDirection="column" flexShrink={1}>
-                  <Button key={look.id} plain onPress={() => wear($, look.id)}>{`${look.id === worn ? '▸' : ' '} ${look.label}`}</Button>
-                  <Text dimColor>{shortOf(look)}</Text>
-                </Box>
+            {GROUPS.map(({ title, looks }) => (
+              <Box key={title} flexDirection="column" gap={1}>
+                <Text bold>{title}</Text>
+                {rowsOf(looks, columns).map(pair => (
+                  <Box key={pair[0]?.id ?? title} flexDirection="row">
+                    {pair.map(look => (
+                      <Box key={look.id} flexDirection="row" alignItems="center" gap={2} paddingRight={2} width={columns === 2 ? '50%' : '100%'}>
+                        <Svg source={thumbCard(look, look.id === worn)} alt={look.label} width={128} height={72} />
+                        <Box flexDirection="column" flexShrink={1}>
+                          <Button key={look.id} plain onPress={() => wear($, look.id)}>{`${look.id === worn ? '▸' : ' '} ${look.label}`}</Button>
+                          <Text dimColor>{shortOf(look)}</Text>
+                        </Box>
+                      </Box>
+                    ))}
+                  </Box>
+                ))}
               </Box>
             ))}
             {row(OFF, 'Off', 'the app’s own look')}

@@ -25,7 +25,7 @@ In the desktop app, where `/plugin` does not run: click **+** next to the prompt
 
 | Command | What it does |
 |---|---|
-| `/look` or `/looks` | lists the looks as buttons, each beside a small picture (desktop and mobile apps), marking the one worn: press one to wear it |
+| `/look` or `/looks` | lists the looks as buttons, scenes first and then the editor themes, each beside a small picture (desktop and mobile apps), marking the one worn: press one to wear it |
 | `/look preview` | the same list with larger pictures |
 | `/look <name>` | wears a look; it is remembered, and every new session starts with it |
 | `/look off` | back to the app's own look |
@@ -140,6 +140,22 @@ Dark only. A summer meadow at night (*lucciole* are fireflies). A great tree sta
 | Desktop | Phone |
 |---|---|
 | ![Lucciole on desktop](docs/screenshots/lucciole-dark-desktop.png) | <img src="docs/screenshots/lucciole-dark-mobile.png" alt="Lucciole on a phone" width="260"> |
+
+### Editor themes
+
+Dark only, fifteen of them: the famous code editors' themes, for working at night. Each keeps its theme's own accents and text colour on a page darker than the original, colours the code with the same theme, and sets the whole conversation in code type, like a terminal. Behind it there is almost nothing: one small sign on the left, faint and perfectly still.
+
+| | | |
+|---|---|---|
+| ![Dracula on desktop](docs/screenshots/dracula-dark-desktop.png)<br>`dracula`: [Dracula](https://github.com/dracula/dracula-theme), a crescent moon in purple dots | ![Monokai on desktop](docs/screenshots/monokai-dark-desktop.png)<br>`monokai`: [Monokai](https://github.com/microsoft/vscode/tree/main/extensions/theme-monokai), the tildes of an empty vim buffer | ![Tokyo Night on desktop](docs/screenshots/tokyo-dark-desktop.png)<br>`tokyo`: [Tokyo Night](https://github.com/folke/tokyonight.nvim), a skyline of lit windows |
+| ![Gruvbox on desktop](docs/screenshots/gruvbox-dark-desktop.png)<br>`gruvbox`: [Gruvbox](https://github.com/morhetz/gruvbox), a shell prompt | ![Catppuccin Mocha on desktop](docs/screenshots/mocha-dark-desktop.png)<br>`mocha`: [Catppuccin Mocha](https://github.com/catppuccin/catppuccin), a cup of coffee | ![Nord on desktop](docs/screenshots/nord-dark-desktop.png)<br>`nord`: [Nord](https://github.com/nordtheme/nord), three peaks |
+| ![One Dark on desktop](docs/screenshots/onedark-dark-desktop.png)<br>`onedark`: [One Dark](https://github.com/atom/one-dark-syntax), a pair of curly braces | ![Solarized dark on desktop](docs/screenshots/solarized-dark-desktop.png)<br>`solarized`: [Solarized dark](https://github.com/altercation/solarized), a low sun | ![Rosé Pine on desktop](docs/screenshots/rosepine-dark-desktop.png)<br>`rosepine`: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme), a rose |
+| ![Everforest on desktop](docs/screenshots/everforest-dark-desktop.png)<br>`everforest`: [Everforest](https://github.com/sainnhe/everforest), two firs | ![Kanagawa on desktop](docs/screenshots/kanagawa-dark-desktop.png)<br>`kanagawa`: [Kanagawa](https://github.com/rebelot/kanagawa.nvim), seigaiha waves | ![Night Owl on desktop](docs/screenshots/nightowl-dark-desktop.png)<br>`nightowl`: [Night Owl](https://github.com/sdras/night-owl-vscode-theme), an owl |
+| ![Ayu dark on desktop](docs/screenshots/ayu-dark-desktop.png)<br>`ayu`: [Ayu dark](https://github.com/ayu-theme/ayu-colors), a sweetfish (*ayu*) | ![Poimandres on desktop](docs/screenshots/poimandres-dark-desktop.png)<br>`poimandres`: [Poimandres](https://github.com/drcmda/poimandres-theme), a constellation | ![Vesper on desktop](docs/screenshots/vesper-dark-desktop.png)<br>`vesper`: [Vesper](https://github.com/raunofreiberg/vesper), the evening star |
+
+**Your own font.** These looks (and `luino`) use the app's code font, which you choose in the desktop app: Settings → Claude Code → Code font, where you type the name of any monospaced font installed on your computer. Headings and your messages are in italics, so a font with a cursive italic draws them as handwriting.
+
+The palettes belong to their authors, linked above; the signs are drawn here. Vesper has only three colours, so its amber and violet are added.
 
 ## Make a look
 
