@@ -1,5 +1,7 @@
 import { expect, test, type TestBody } from 'claude-code/testing'
 
+import { LOOKS } from '../hooks/looks/index.js'
+
 const START = { cwd: '/', surface: 'desktop', isInteractive: true } as const
 
 // What the engine stamps on every /look typed at the prompt.
@@ -99,8 +101,8 @@ test('/look draws a small picture beside each look on the apps, and the button s
   const buttons = await ui.findAll({ type: 'Button' })
   // one button more than pictures: off has none
   expect(pictures.length).toBe(buttons.length - 1)
-  // one from each part of the list: a scene, an editor theme
-  for (const id of ['acid', 'dracula']) {
+  // one from each part of the list, and one with a plain page
+  for (const id of ['acid', 'dracula', 'tokyo']) {
     await ui.press({ key: id })
     expect(seen.store.get('look')).toBe(id)
   }
@@ -189,8 +191,12 @@ test('the backdrop draws every look that has a scene', async ($, on) => {
   on('command.run', () => ({ text: 'engine' }))
   await $.session.start(START)
 
-  const list = (await $.command.run(look(''))).text ?? ''
-  const names = [...list.matchAll(/^[ ▸] ([a-z0-9-]+) —/gm)].map(m => m[1] ?? '').filter(id => id !== '' && id !== 'off')
+  // a scene needs a backdrop to name it, and a backdrop with an id needs a scene to draw
+  for (const { id, args, scene } of LOOKS) {
+    expect({ id, backdrop: args.backdrop !== undefined }).toEqual({ id, backdrop: scene !== undefined })
+  }
+  const names = LOOKS.filter(l => l.scene !== undefined).map(l => l.id)
+  expect(names.length).toBeGreaterThan(2)
 
   for (const surface of ['desktop', 'mobile'] as const) {
     for (const plugin of ['looks', 'looks@claude-looks']) {

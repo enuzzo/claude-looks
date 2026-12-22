@@ -1,3 +1,4 @@
+import { codeType } from '../code-type.js'
 import { problems, theme } from './palette.js'
 import { POSTER, SCENE } from './scene.js'
 
@@ -10,6 +11,7 @@ export default {
   args: {
     colors: theme,
     backdrop: { id: 'lucciole', glass: { blur: 5, tint: '#070d0a', opacity: 0.42 } },
+    style: codeType,
   },
   scene: {
     source: SCENE,

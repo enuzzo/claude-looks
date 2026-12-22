@@ -111,7 +111,7 @@ Dark only. For a rainy winter at the computer: no landscape, just colour. A flat
 
 ### `acid`
 
-Dark only. The first of three plain nights with one neon sign each, in the colours of [netmilk.ch](https://netmilk.ch). On a near-black violet, one wave of lime halftone dots glows low on the left, with a faint echo at the far right, and breathes so slowly you catch it only when you look back. Acid lime accent; errors pink-red, successes mint, warnings amber. Respects *reduce motion*.
+Dark only. The first of three plain nights with one neon sign each, in the colours of [netmilk.ch](https://netmilk.ch). On a near-black violet, one wave of lime halftone dots glows low on the left and rolls, its crest brightening as it passes, with a faint echo at the far right. Acid lime accent; errors pink-red, successes mint, warnings amber. Respects *reduce motion*.
 
 | Desktop | Phone |
 |---|---|
@@ -119,7 +119,7 @@ Dark only. The first of three plain nights with one neon sign each, in the colou
 
 ### `magenta`
 
-Dark only. A neon ring on plum-black: a close string of dots for the tube, slanted strokes around it for the light it throws, and its reflection in dashes on the floor below. It stands on the left and breathes slowly. Hot magenta accent, lime for successes. Respects *reduce motion*.
+Dark only. A neon ring on plum-black: a close string of dots for the tube, slanted strokes around it for the light it throws, and its reflection in dashes on the floor below. It stands on the left while a light runs slowly round the tube, and round the reflection with it. Hot magenta accent, lime for successes. Respects *reduce motion*.
 
 | Desktop | Phone |
 |---|---|
@@ -127,7 +127,7 @@ Dark only. A neon ring on plum-black: a close string of dots for the tube, slant
 
 ### `cobalt`
 
-Dark only. Square pixels, packed in the lower left corner and dissolving as they climb into a blue-black night, a few of them pink, glimmering in five slow groups. Electric blue accent. Respects *reduce motion*.
+Dark only. Square pixels, packed in the lower left corner and dissolving as they climb into a blue-black night, a few of them pink. They rise all the time, in eight crowds that take turns, so the corner always looks full. Electric blue accent. Respects *reduce motion*.
 
 | Desktop | Phone |
 |---|---|
@@ -143,19 +143,18 @@ Dark only. A summer meadow at night (*lucciole* are fireflies). A great tree sta
 
 ### Editor themes
 
-Dark only, fifteen of them: the famous code editors' themes, for working at night. Each keeps its theme's own accents and text colour on a page darker than the original, colours the code with the same theme, and sets the whole conversation in code type, like a terminal. Behind it there is almost nothing: one small sign on the left, faint and perfectly still.
+Dark only, twelve of them: the famous code editors' themes, for working at night. Each keeps its theme's own accents and text colour on a page darker than the original, colours the code with the same theme, and sets the whole conversation in code type, like a terminal. Behind most of them there is nothing at all, a plain page; `dracula`, `monokai` and `nightowl` keep one small sign on the left, faint and perfectly still.
 
 | | | |
 |---|---|---|
-| ![Dracula on desktop](docs/screenshots/dracula-dark-desktop.png)<br>`dracula`: [Dracula](https://github.com/dracula/dracula-theme), a crescent moon in purple dots | ![Monokai on desktop](docs/screenshots/monokai-dark-desktop.png)<br>`monokai`: [Monokai](https://github.com/microsoft/vscode/tree/main/extensions/theme-monokai), the tildes of an empty vim buffer | ![Tokyo Night on desktop](docs/screenshots/tokyo-dark-desktop.png)<br>`tokyo`: [Tokyo Night](https://github.com/folke/tokyonight.nvim), a skyline of lit windows |
-| ![Gruvbox on desktop](docs/screenshots/gruvbox-dark-desktop.png)<br>`gruvbox`: [Gruvbox](https://github.com/morhetz/gruvbox), a shell prompt | ![Catppuccin Mocha on desktop](docs/screenshots/mocha-dark-desktop.png)<br>`mocha`: [Catppuccin Mocha](https://github.com/catppuccin/catppuccin), a cup of coffee | ![Nord on desktop](docs/screenshots/nord-dark-desktop.png)<br>`nord`: [Nord](https://github.com/nordtheme/nord), three peaks |
-| ![One Dark on desktop](docs/screenshots/onedark-dark-desktop.png)<br>`onedark`: [One Dark](https://github.com/atom/one-dark-syntax), a pair of curly braces | ![Solarized dark on desktop](docs/screenshots/solarized-dark-desktop.png)<br>`solarized`: [Solarized dark](https://github.com/altercation/solarized), a low sun | ![Rosé Pine on desktop](docs/screenshots/rosepine-dark-desktop.png)<br>`rosepine`: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme), a rose |
-| ![Everforest on desktop](docs/screenshots/everforest-dark-desktop.png)<br>`everforest`: [Everforest](https://github.com/sainnhe/everforest), two firs | ![Kanagawa on desktop](docs/screenshots/kanagawa-dark-desktop.png)<br>`kanagawa`: [Kanagawa](https://github.com/rebelot/kanagawa.nvim), seigaiha waves | ![Night Owl on desktop](docs/screenshots/nightowl-dark-desktop.png)<br>`nightowl`: [Night Owl](https://github.com/sdras/night-owl-vscode-theme), an owl |
-| ![Ayu dark on desktop](docs/screenshots/ayu-dark-desktop.png)<br>`ayu`: [Ayu dark](https://github.com/ayu-theme/ayu-colors), a sweetfish (*ayu*) | ![Poimandres on desktop](docs/screenshots/poimandres-dark-desktop.png)<br>`poimandres`: [Poimandres](https://github.com/drcmda/poimandres-theme), a constellation | ![Vesper on desktop](docs/screenshots/vesper-dark-desktop.png)<br>`vesper`: [Vesper](https://github.com/raunofreiberg/vesper), the evening star |
+| ![Dracula on desktop](docs/screenshots/dracula-dark-desktop.png)<br>`dracula`: [Dracula](https://github.com/dracula/dracula-theme), with a crescent moon in purple dots | ![Monokai on desktop](docs/screenshots/monokai-dark-desktop.png)<br>`monokai`: [Monokai](https://github.com/microsoft/vscode/tree/main/extensions/theme-monokai), with the tildes of an empty vim buffer | ![Night Owl on desktop](docs/screenshots/nightowl-dark-desktop.png)<br>`nightowl`: [Night Owl](https://github.com/sdras/night-owl-vscode-theme), with an owl |
+| ![Tokyo Night on desktop](docs/screenshots/tokyo-dark-desktop.png)<br>`tokyo`: [Tokyo Night](https://github.com/folke/tokyonight.nvim) | ![Gruvbox on desktop](docs/screenshots/gruvbox-dark-desktop.png)<br>`gruvbox`: [Gruvbox](https://github.com/morhetz/gruvbox) | ![Catppuccin Mocha on desktop](docs/screenshots/mocha-dark-desktop.png)<br>`mocha`: [Catppuccin Mocha](https://github.com/catppuccin/catppuccin) |
+| ![One Dark on desktop](docs/screenshots/onedark-dark-desktop.png)<br>`onedark`: [One Dark](https://github.com/atom/one-dark-syntax) | ![Solarized dark on desktop](docs/screenshots/solarized-dark-desktop.png)<br>`solarized`: [Solarized dark](https://github.com/altercation/solarized) | ![Rosé Pine on desktop](docs/screenshots/rosepine-dark-desktop.png)<br>`rosepine`: [Rosé Pine](https://github.com/rose-pine/rose-pine-theme) |
+| ![Kanagawa on desktop](docs/screenshots/kanagawa-dark-desktop.png)<br>`kanagawa`: [Kanagawa](https://github.com/rebelot/kanagawa.nvim) | ![Ayu dark on desktop](docs/screenshots/ayu-dark-desktop.png)<br>`ayu`: [Ayu dark](https://github.com/ayu-theme/ayu-colors) | ![Poimandres on desktop](docs/screenshots/poimandres-dark-desktop.png)<br>`poimandres`: [Poimandres](https://github.com/drcmda/poimandres-theme) |
 
-**Your own font.** These looks (and `luino`) use the app's code font, which you choose in the desktop app: Settings → Claude Code → Code font, where you type the name of any monospaced font installed on your computer. Headings and your messages are in italics, so a font with a cursive italic draws them as handwriting.
+**Your own font.** These looks, and `acid`, `magenta`, `cobalt`, `lucciole` and `luino`, set the conversation in the app's code font, which you choose in the desktop app: Settings → Claude Code → Code font, where you type the name of any monospaced font installed on your computer. In all of them but `luino`, headings and your messages are in italics, so a font with a cursive italic draws them as handwriting. The prompt box keeps the app's own font.
 
-The palettes belong to their authors, linked above; the signs are drawn here. Vesper has only three colours, so its amber and violet are added.
+The palettes belong to their authors, linked above; the signs are drawn here.
 
 ## Make a look
 
@@ -174,6 +173,7 @@ the register of which looks are reworked.
      changes writes the same file): edit the script, run it with `node`, never the `scene.js`.
      The script also exports a `POSTER` from `scene.js`: a still SVG of the scene, 320 by 180 and
      under 12,000 characters, which `/look preview` draws instead of the live scene.
+     A look with a plain page has only the poster, as the look's own `poster`, and no `backdrop`.
    - `index.js`: a default export shaped like `Look` in `hooks/looks/types.d.ts`. A look that follows the
      time of day adds a `day` dress (its own `args` and `scene`, and the local `hours` it is worn
      between), as `koi` does; `tools/preview.mjs` shoots it as `<name>-day`.

@@ -19,6 +19,8 @@ export type Look = {
    * under 12,000 characters) that `/look preview` draws in its place.
    */
   scene?: LookScene & { poster?: string }
+  /** The still picture for a look with no scene (its page is plain): the same small SVG, for the lists alone. */
+  poster?: string
   /**
    * A daylight dress, for a look that follows the time of day: worn in place of
    * `args` and `scene` when the look is put on (at session start, or by `/look`)

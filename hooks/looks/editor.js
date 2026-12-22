@@ -1,5 +1,6 @@
 // What the looks made from famous editor themes share: their colors kept as published, and the
-// conversation set like a terminal. Each look's own folder gives its palette and its still scene.
+// conversation set like a terminal. Each look's own folder gives its palette and, for the few that have
+// one, its still scene.
 import { makeColors } from '../make-colors.js'
 
 /** @param {string} hex */

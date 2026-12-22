@@ -60,7 +60,7 @@ export function previewCard(look) {
   const glass = backdrop !== undefined && ('id' in backdrop || 'scene' in backdrop) ? /** @type {any} */ (backdrop).glass : undefined
   const opacity = glass ? Math.max(0.7, glass.opacity ?? 0.6) : 0.92
   // the still poster, never the live scene: sixteen animated scenes in one message is more than the app draws
-  const scene = look.scene?.poster ?? ''
+  const scene = look.scene?.poster ?? look.poster ?? ''
   const gap = 10
   const width = modes.length > 1 ? (W - 24 - gap) / 2 : W - 24
   const panels = modes.map((mode, i) => panel(colorsOf(inputs[mode] ?? {}, mode), 12 + i * (width + gap), width, opacity)).join('')
@@ -90,6 +90,6 @@ export function thumbCard(look, isWorn) {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`
     + `<clipPath id="card"><rect width="${W}" height="${H}" rx="20"/></clipPath>`
-    + `<g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="${p.s0}"/>${look.scene?.poster ?? ''}${strip}</g>${ring}`
+    + `<g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="${p.s0}"/>${look.scene?.poster ?? look.poster ?? ''}${strip}</g>${ring}`
     + `</svg>`
 }

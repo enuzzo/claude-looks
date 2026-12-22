@@ -6,7 +6,8 @@
 //
 //   node tools/preview.mjs [look-id ...]
 //
-// Writes docs/screenshots/<id>-dark-desktop.png, <id>-dark-mobile.png and <id>-scene.png. PREVIEW_OUT
+// Writes docs/screenshots/<id>-dark-desktop.png, <id>-dark-mobile.png and, where the look has a
+// scene, <id>-scene.png. PREVIEW_OUT
 // writes elsewhere. Chrome for Testing runs headless on a temporary profile with the mock keychain, is
 // closed over DevTools and its profile removed (tools/qa/chrome.mjs).
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -29,7 +30,6 @@ const SHOTS = [
 const wanted = process.argv.slice(2)
 const looks = (wanted.length ? LOOKS.filter(l => wanted.includes(l.id)) : LOOKS)
   .flatMap(l => (l.day ? [l, { ...l, id: `${l.id}-day`, args: l.day.args, scene: l.day.scene }] : [l]))
-  .filter(l => l.scene !== undefined)
 if (looks.length === 0) { console.error(`preview: no such look; looks: ${LOOKS.map(l => l.id).join(', ')}`); process.exit(1) }
 
 mkdirSync(OUT, { recursive: true })
@@ -40,7 +40,7 @@ try {
   const page = await connectPage(PORT)
   await page.send('Page.enable')
   for (const look of looks) {
-    for (const shot of SHOTS) {
+    for (const shot of SHOTS.filter(s => s.name !== 'scene' || look.scene !== undefined)) {
       const html = join(tmp, `${look.id}-${shot.name}.html`)
       writeFileSync(html, shot.page(look))
       await page.send('Emulation.setDeviceMetricsOverride', { width: shot.w, height: shot.h, deviceScaleFactor: shot.scale, mobile: false })

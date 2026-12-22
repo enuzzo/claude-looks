@@ -1,3 +1,4 @@
+import { codeType } from '../code-type.js'
 import { problems, theme } from './palette.js'
 import { POSTER, SCENE } from './scene.js'
 
@@ -10,10 +11,11 @@ export default {
   args: {
     colors: theme,
     backdrop: { id: 'magenta', glass: { blur: 5, tint: '#0c0611', opacity: 0.42 } },
+    style: codeType,
   },
   scene: {
     source: SCENE,
     poster: POSTER,
-    alt: 'A plum-black field; on the left a neon ring drawn in small slanted characters glows magenta over its own faint reflection',
+    alt: 'A plum-black field; on the left a neon ring drawn in small slanted characters glows magenta over its own faint reflection, a brighter light running slowly round it',
   },
 }
