@@ -3,7 +3,7 @@ import type { EngineInterface, Register, ThemeSetArgs } from 'claude-code'
 
 import { DEFAULT_LOOK, LOOKS } from './looks/index.js'
 import type { Look, LookScene } from './looks/types'
-import { previewCard } from './preview-card.js'
+import { previewCard, thumbCard } from './preview-card.js'
 
 // The chosen look lives in the plugin's store, so it survives restarts and
 // follows every session; 'off' means the app's own look. The session's copy in
@@ -42,7 +42,8 @@ function withSceneKey(args: ThemeSetArgs) {
   if (args.backdrop === undefined) {
     return undefined
   }
-  const { id, ...rest } = args.backdrop
+  // typed by hand: which of the two names the type knows depends on the build
+  const { id, ...rest } = args.backdrop as { id?: string }
   return { ...args, backdrop: { ...rest, scene: id } } as unknown as ThemeSetArgs
 }
 
@@ -161,6 +162,9 @@ async function storedLook($: EngineInterface) {
   return renamed(stored)
 }
 
+// The description up to its first colon or full stop: one line beside a small picture.
+const shortOf = (look: Look) => look.description.split(/[:.](?:\s|$)/)[0] ?? look.description
+
 function listText(worn: string) {
   const lines = LOOKS.map(look => `${look.id === worn ? '▸' : ' '} ${look.id} — ${look.description}`)
   lines.push(`${worn === OFF ? '▸' : ' '} off — the app’s own look`)
@@ -169,11 +173,17 @@ function listText(worn: string) {
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({
+    const command = {
       name: 'look',
-      description: 'Switch the look: /look lists them, /look preview shows them, /look <name> wears one, /look off goes back.',
+      description: 'Switch the look: /look shows them, /look preview shows them large, /look <name> wears one, /look off goes back.',
       argumentHint: '[name|preview|off]',
-    })
+    }
+    try {
+      await $.command.register({ ...command, aliases: ['looks'] })
+    } catch {
+      // Another command already holds /looks, which refuses the whole registration: keep /look.
+      await $.command.register(command)
+    }
     const id = await storedLook($)
     await update($, current, () => id)
 
@@ -208,8 +218,8 @@ export const register: Register = on => {
     return { text: await wear($, wanted) }
   })
 
-  // The list /look prints, drawn as buttons that wear a look when pressed;
-  // /look preview adds a small picture of each on the apps.
+  // The list /look prints, drawn as buttons that wear a look when pressed, each beside a
+  // small picture of its look on the apps; /look preview draws the pictures large.
   on('ui.render', { component: 'CommandOutput', props: { command: 'look' } }, async ($, e, next) => {
     const args = e.props.args.trim().toLowerCase()
 
@@ -225,8 +235,26 @@ export const register: Register = on => {
       </Box>
     )
 
-    if (args === PREVIEW && (e.surface === 'desktop' || e.surface === 'mobile')) {
+    if (e.surface === 'desktop' || e.surface === 'mobile') {
       const { Svg } = $.ui.resolve(e)
+
+      if (args !== PREVIEW) {
+        return (
+          <Box flexDirection="column" gap={1}>
+            {LOOKS.map(look => (
+              <Box key={look.id} flexDirection="row" alignItems="center" gap={2}>
+                <Svg source={thumbCard(look, look.id === worn)} alt={look.label} width={128} height={72} />
+                <Box flexDirection="column" flexShrink={1}>
+                  <Button key={look.id} plain onPress={() => wear($, look.id)}>{`${look.id === worn ? '▸' : ' '} ${look.label}`}</Button>
+                  <Text dimColor>{shortOf(look)}</Text>
+                </Box>
+              </Box>
+            ))}
+            {row(OFF, 'Off', 'the app’s own look')}
+            <Text dimColor>Press one to wear it, or /look preview for larger pictures.</Text>
+          </Box>
+        )
+      }
 
       return (
         <Box flexDirection="column" gap={1}>

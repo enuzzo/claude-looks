@@ -8,6 +8,10 @@ import abyssal from './abyssal/index.js'
 import koi from './koi/index.js'
 import xmas from './xmas/index.js'
 import luino from './luino/index.js'
+import acid from './acid/index.js'
+import magenta from './magenta/index.js'
+import cobalt from './cobalt/index.js'
+import lucciole from './lucciole/index.js'
 
 /** @type {readonly import('./types').Look[]} */
 export const LOOKS = [
@@ -19,6 +23,10 @@ export const LOOKS = [
   koi,
   xmas,
   luino,
+  acid,
+  magenta,
+  cobalt,
+  lucciole,
 ]
 
 export const DEFAULT_LOOK = 'synthwave'

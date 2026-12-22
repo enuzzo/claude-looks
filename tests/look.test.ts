@@ -88,6 +88,36 @@ test('/look draws a button per look, and pressing one wears it', async ($, on) =
   await ui.unmount()
 })
 
+test('/look draws a small picture beside each look on the apps, and the button still wears it', async ($, on) => {
+  const seen = engine(on, undefined)
+
+  on('command.run', () => ({ text: 'engine' }))
+  await $.session.start(START)
+
+  const ui = await $.ui.mount(OUTPUT('', 'desktop'))
+  const pictures = await ui.findAll({ type: 'Svg' })
+  const buttons = await ui.findAll({ type: 'Button' })
+  // one button more than pictures: off has none
+  expect(pictures.length).toBe(buttons.length - 1)
+  await ui.press({ key: 'acid' })
+  expect(seen.store.get('look')).toBe('acid')
+  await ui.unmount()
+})
+
+test('/looks is another name for /look, given up when a command already holds it', async ($, on) => {
+  const seen: unknown[] = []
+  on('store.get', () => ({ value: undefined }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', (_, e) => {
+    const { aliases } = e as unknown as { aliases?: readonly string[] }
+    seen.push(aliases)
+    return aliases === undefined ? { value: { command: 'look' } } : { deny: 'looks is taken' }
+  })
+
+  await $.session.start(START)
+  expect(seen).toEqual([['looks'], undefined])
+})
+
 test('/look preview draws a picture of each look on the apps', async ($, on) => {
   engine(on, undefined)
 
@@ -141,12 +171,14 @@ test('a stored look this version lacks leaves the theme alone at start', async (
   expect(cleared).toBe(false)
 })
 
-const BACKDROP = (id: string, plugin: string, surface: 'desktop' | 'mobile') => ({
+// Builds hand the backdrop's name over as `scene` or as `id`: the plugin must draw from either.
+type BackdropName = 'scene' | 'id'
+const BACKDROP = (id: string, plugin: string, surface: 'desktop' | 'mobile', name: BackdropName = 'scene') => ({
   plugin: 'looks',
   component: 'Backdrop',
   requestId: 'backdrop',
   surface,
-  props: { id, plugin, glass: { blur: 3, opacity: 0.76 } },
+  props: { [name]: id, plugin, glass: { blur: 3, opacity: 0.76 } } as { scene: string; plugin: string; glass: { blur: number; opacity: number } },
 }) as const
 
 test('the backdrop draws every look that has a scene', async ($, on) => {
@@ -160,10 +192,12 @@ test('the backdrop draws every look that has a scene', async ($, on) => {
   for (const surface of ['desktop', 'mobile'] as const) {
     for (const plugin of ['looks', 'looks@claude-looks']) {
       for (const id of names) {
-        const ui = await $.ui.mount(BACKDROP(id, plugin, surface))
-        const pictures = await ui.findAll({ type: 'Svg' })
-        expect({ id, surface, plugin, pictures: pictures.length }).toEqual({ id, surface, plugin, pictures: 1 })
-        await ui.unmount()
+        for (const name of ['scene', 'id'] as const) {
+          const ui = await $.ui.mount(BACKDROP(id, plugin, surface, name))
+          const pictures = await ui.findAll({ type: 'Svg' })
+          expect({ id, surface, plugin, name, pictures: pictures.length }).toEqual({ id, surface, plugin, name, pictures: 1 })
+          await ui.unmount()
+        }
       }
     }
   }

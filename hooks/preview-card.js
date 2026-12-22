@@ -70,3 +70,26 @@ export function previewCard(look) {
     + `<g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="${ground}"/>${scene}${panels}</g>`
     + `</svg>`
 }
+
+/**
+ * A small card for the `/look` list: the poster over the page color, a strip of the look's role
+ * colors at the foot, and a ring in its accent when it is the one worn.
+ * @param {import('./looks/types').Look} look @param {boolean} isWorn
+ */
+export function thumbCard(look, isWorn) {
+  /** @type {{ light?: Record<string, string>, dark?: Record<string, string> }} */
+  const inputs = /** @type {any} */ (look.args.colors)?.inputs ?? {}
+  const mode = inputs.dark !== undefined ? 'dark' : 'light'
+  const p = colorsOf(inputs[mode] ?? {}, mode)
+  const strip = [p.fill, p.success, p.warning, p.danger, p.pro]
+    .map((fill, i) => `<rect x="${140 + i * 26}" y="152" width="20" height="12" rx="6" fill="${fill}"/>`)
+    .join('')
+  const ring = isWorn
+    ? `<rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="18" fill="none" stroke="${p.fill}" stroke-width="8"/>`
+    : `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="20" fill="none" stroke="${p.t3}" stroke-opacity=".35" stroke-width="2"/>`
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`
+    + `<clipPath id="card"><rect width="${W}" height="${H}" rx="20"/></clipPath>`
+    + `<g clip-path="url(#card)"><rect width="${W}" height="${H}" fill="${p.s0}"/>${look.scene?.poster ?? ''}${strip}</g>${ring}`
+    + `</svg>`
+}

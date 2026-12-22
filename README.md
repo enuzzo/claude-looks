@@ -25,8 +25,8 @@ In the desktop app, where `/plugin` does not run: click **+** next to the prompt
 
 | Command | What it does |
 |---|---|
-| `/look` | lists the looks as buttons, marking the one worn: press one to wear it |
-| `/look preview` | the same list with a small picture of each look (desktop and mobile apps) |
+| `/look` or `/looks` | lists the looks as buttons, each beside a small picture (desktop and mobile apps), marking the one worn: press one to wear it |
+| `/look preview` | the same list with larger pictures |
 | `/look <name>` | wears a look; it is remembered, and every new session starts with it |
 | `/look off` | back to the app's own look |
 
@@ -108,6 +108,38 @@ Dark only. For a rainy winter at the computer: no landscape, just colour. A flat
 | Desktop | Phone |
 |---|---|
 | ![Luino on desktop](docs/screenshots/luino-dark-desktop.png) | <img src="docs/screenshots/luino-dark-mobile.png" alt="Luino on a phone" width="260"> |
+
+### `acid`
+
+Dark only. The first of three plain nights with one neon sign each, in the colours of [netmilk.ch](https://netmilk.ch). On a near-black violet, one wave of lime halftone dots glows low on the left, with a faint echo at the far right, and breathes so slowly you catch it only when you look back. Acid lime accent; errors pink-red, successes mint, warnings amber. Respects *reduce motion*.
+
+| Desktop | Phone |
+|---|---|
+| ![Acid on desktop](docs/screenshots/acid-dark-desktop.png) | <img src="docs/screenshots/acid-dark-mobile.png" alt="Acid on a phone" width="260"> |
+
+### `magenta`
+
+Dark only. A neon ring on plum-black: a close string of dots for the tube, slanted strokes around it for the light it throws, and its reflection in dashes on the floor below. It stands on the left and breathes slowly. Hot magenta accent, lime for successes. Respects *reduce motion*.
+
+| Desktop | Phone |
+|---|---|
+| ![Magenta on desktop](docs/screenshots/magenta-dark-desktop.png) | <img src="docs/screenshots/magenta-dark-mobile.png" alt="Magenta on a phone" width="260"> |
+
+### `cobalt`
+
+Dark only. Square pixels, packed in the lower left corner and dissolving as they climb into a blue-black night, a few of them pink, glimmering in five slow groups. Electric blue accent. Respects *reduce motion*.
+
+| Desktop | Phone |
+|---|---|
+| ![Cobalt on desktop](docs/screenshots/cobalt-dark-desktop.png) | <img src="docs/screenshots/cobalt-dark-mobile.png" alt="Cobalt on a phone" width="260"> |
+
+### `lucciole`
+
+Dark only. A summer meadow at night (*lucciole* are fireflies). A great tree stands on the left, its leaves glyphs set in 3D on round boughs, moonlit from the upper left and warmed from below; around it and over the grass, fireflies glow up in turn, each on a cycle of its own. Every three and a half minutes a fox trots in behind the tree and is lost in the dark grass. Firefly-yellow accent on green-black. Respects *reduce motion*.
+
+| Desktop | Phone |
+|---|---|
+| ![Lucciole on desktop](docs/screenshots/lucciole-dark-desktop.png) | <img src="docs/screenshots/lucciole-dark-mobile.png" alt="Lucciole on a phone" width="260"> |
 
 ## Make a look
 
