@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Dracula',
-  codeTheme: 'dracula',
   roles: { accent: '#bd93f9', danger: '#ff5555', success: '#50fa7b', warning: '#ffb86c', pro: '#ff79c6' },
   merged: '#8be9fd',
   surfaces: ['#070916', '#0e1124', '#11152a', '#181d38'],

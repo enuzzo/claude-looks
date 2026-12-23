@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Rosé Pine',
-  codeTheme: 'rose-pine',
   roles: { accent: '#ebbcba', danger: '#eb6f92', success: '#9ccfd8', warning: '#f6c177', pro: '#c4a7e7' },
   merged: '#c4a7e7',
   surfaces: ['#121019', '#191724', '#1f1d2e', '#26233a'],

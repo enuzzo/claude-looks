@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Monokai',
-  codeTheme: 'monokai',
   roles: { accent: '#66d9ef', danger: '#f92672', success: '#a6e22e', warning: '#fd971f', pro: '#ae81ff' },
   merged: '#ae81ff',
   surfaces: ['#040e15', '#08161f', '#0d1d28', '#142936'],

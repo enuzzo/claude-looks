@@ -1,9 +1,11 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // A blue-black night with the electric blue of the netmilk.ch highlight, and its pink as a spark.
 export const { theme, problems } = makeColors({
   label: 'Cobalt',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#7da2ff', danger: '#ff6b85', success: '#5fdcc0', warning: '#ffc266', pro: '#ff7ac8' },
   dark: {
     gray: {

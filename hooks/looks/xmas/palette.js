@@ -1,10 +1,12 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // A snowy night: deep navy grays like the sky behind the falling snow, candy-cane red accent, pine green
 // success, the amber of lit windows for warnings, fairy-light violet pro.
 export const { theme, problems } = makeColors({
   label: 'Xmas',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#ff4d5e', danger: '#ff6b7a', success: '#5fd88a', warning: '#ffc25a', pro: '#c49cff' },
   dark: {
     gray: {

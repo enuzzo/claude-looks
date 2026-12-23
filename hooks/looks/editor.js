@@ -2,6 +2,7 @@
 // conversation set like a terminal. Each look's own folder gives its palette and, for the few that have
 // one, its still scene.
 import { makeColors } from '../make-colors.js'
+import { DARK_CODE } from './dark-code.js'
 
 /** @param {string} hex */
 const light = hex => {
@@ -27,10 +28,10 @@ const lighter = hex => '#' + [1, 3, 5].map(i => {
 /**
  * @typedef {'accent' | 'danger' | 'success' | 'warning' | 'pro'} Role
  * @typedef {{
- *   label: string, codeTheme: string, roles: Record<Role, string>, merged: string,
+ *   label: string, codeTheme?: string, roles: Record<Role, string>, merged: string,
  *   surfaces: readonly [string, string, string, string], text: readonly [string, string, string],
- *   words: string, tints?: Partial<Record<Role, string>>,
- * }} EditorPalette `tints`: the color a role's backgrounds are mixed from, where its own would turn brown in the dark
+ *   words: string,
+ * }} EditorPalette
  */
 
 /** @param {EditorPalette} p */
@@ -38,8 +39,8 @@ export function editorColors(p) {
   const { theme, problems } = makeColors({
     label: p.label,
     only: 'dark',
-    roles: { ...p.roles, ...p.tints },
-    codeTheme: { dark: p.codeTheme },
+    roles: p.roles,
+    codeTheme: { dark: p.codeTheme ?? DARK_CODE },
     dark: {
       gray: {
         anchors: {

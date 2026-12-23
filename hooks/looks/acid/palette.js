@@ -1,9 +1,11 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // A near-black violet night with an acid lime accent, the lime of netmilk.ch: cream type on the netmilk.ch ink.
 export const { theme, problems } = makeColors({
   label: 'Acid',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#c6ed07', danger: '#ff6b85', success: '#5fe0a6', warning: '#ffb84d', pro: '#ff7ad2' },
   dark: {
     gray: {

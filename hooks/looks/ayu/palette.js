@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Ayu',
-  codeTheme: 'ayu-dark',
   roles: { accent: '#ffb454', danger: '#f07178', success: '#aad94c', warning: '#ff8f40', pro: '#d2a6ff' },
   merged: '#d2a6ff',
   surfaces: ['#0a0d13', '#0d1017', '#141821', '#1b1f29'],

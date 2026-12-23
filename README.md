@@ -143,7 +143,7 @@ Dark only. A summer meadow at night (*lucciole* are fireflies). A great tree sta
 
 ### Editor themes
 
-Dark only, twelve of them: the famous code editors' themes, for working at night. Each keeps its theme's own accents and text colour on a page darker than the original (`dracula`, `tokyo` and `monokai` on blues that are almost black, `gruvbox` on a teal that is almost black, with none of their browns and grays), colours the code with the same theme, and sets the whole conversation in code type, like a terminal. Behind most of them there is nothing at all, a plain page; `dracula`, `monokai` and `nightowl` keep one small sign on the left, faint and perfectly still.
+Dark only, twelve of them: the famous code editors' themes, for working at night. Each keeps its theme's own accents and text colour on a page darker than the original (`dracula`, `tokyo` and `monokai` on blues that are almost black, with none of their browns and grays), and sets the whole conversation in code type, like a terminal. Behind most of them there is nothing at all, a plain page; `dracula`, `monokai` and `nightowl` keep one small sign on the left, faint and perfectly still.
 
 | | | |
 |---|---|---|

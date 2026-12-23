@@ -1,9 +1,11 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // A flat night of ink and violet: ink-blue grays with a violet cast, a soft neon pink, a cold cyan.
 export const { theme, problems } = makeColors({
   label: 'Luino',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#ff86c8', danger: '#ff6b85', success: '#6fe3c8', warning: '#ffcc8a', pro: '#86dcff' },
   dark: {
     gray: {

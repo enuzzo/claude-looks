@@ -164,6 +164,26 @@ test('every look sets a theme this build takes', async ($, on) => {
   }
 })
 
+// The app's editor pane takes its code theme's own ground, so these are the grounds of the two in use.
+const CODE_GROUNDS: Record<string, string> = { 'github-dark-high-contrast': '#0a0c10', 'vitesse-dark': '#121212' }
+
+test('every look colors code on a ground darker than its chat', () => {
+  const light = (hex: string) => {
+    const [r = 0, g = 0, b = 0] = [1, 3, 5].map(i => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  for (const one of LOOKS) {
+    for (const args of [one.args, ...(one.day === undefined ? [] : [one.day.args])]) {
+      const ground = CODE_GROUNDS[args.colors?.codeTheme?.dark ?? '']
+      const chat = args.colors?.inputs.dark?.['gray-850'] // surface-1, what the chat pane is drawn on
+      expect(`${one.id}: ${ground !== undefined && chat !== undefined && light(ground) < light(chat)}`).toBe(`${one.id}: true`)
+    }
+  }
+})
+
 test('a stored look this version lacks leaves the theme alone at start', async ($, on) => {
   engine(on, 'a-look-that-was-removed')
   let cleared = false

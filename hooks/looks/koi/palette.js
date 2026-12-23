@@ -1,4 +1,5 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 const roles = { accent: '#f0795c', danger: '#ff5a78', success: '#7fd6a0', warning: '#f2c46b', pro: '#a9a4ff' }
 const git = { added: '#7fd6a0', removed: '#ff7088', modified: '#f2c46b', merged: '#a9a4ff' }
@@ -7,6 +8,7 @@ const git = { added: '#7fd6a0', removed: '#ff7088', modified: '#f2c46b', merged:
 export const { theme, problems } = makeColors({
   label: 'Koi',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles,
   dark: {
     gray: {
@@ -28,6 +30,7 @@ export const { theme, problems } = makeColors({
 export const { theme: dayTheme, problems: dayProblems } = makeColors({
   label: 'Koi (day)',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles,
   dark: {
     gray: {

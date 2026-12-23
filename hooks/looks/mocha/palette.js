@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Mocha',
-  codeTheme: 'catppuccin-mocha',
   roles: { accent: '#f5c2e7', danger: '#f38ba8', success: '#a6e3a1', warning: '#fab387', pro: '#cba6f7' },
   merged: '#cba6f7',
   surfaces: ['#11111b', '#181825', '#1b1b29', '#1e1e2e'],

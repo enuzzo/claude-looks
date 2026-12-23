@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Solarized',
-  codeTheme: 'solarized-dark',
   roles: { accent: '#268bd2', danger: '#dc322f', success: '#859900', warning: '#b58900', pro: '#d33682' },
   merged: '#6c71c4',
   surfaces: ['#00141a', '#001d25', '#00242e', '#002b36'],

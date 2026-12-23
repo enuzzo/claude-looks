@@ -1,10 +1,11 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // Night sky over a neon horizon: violet-tinted grays, hot pink accent.
 export const { theme, problems } = makeColors({
   label: 'Synthwave',
   only: 'dark',
-  codeTheme: { dark: 'synthwave-84' },
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#ff2fa8', danger: '#ff4d5e', success: '#2ef2b3', warning: '#ffb13b', pro: '#a678ff' },
   dark: {
     gray: {

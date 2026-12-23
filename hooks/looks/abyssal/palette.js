@@ -1,9 +1,11 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // Open water at the edge of the light: deep teal grays, sea-glass accent, coral-fan violet pro.
 export const { theme, problems } = makeColors({
   label: 'Abyssal',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#2fd8c6', danger: '#ff5c7c', success: '#5fe08e', warning: '#ffbf57', pro: '#c58cff' },
   dark: {
     gray: {

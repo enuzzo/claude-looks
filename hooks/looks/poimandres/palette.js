@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Poimandres',
-  codeTheme: 'poimandres',
   roles: { accent: '#add7ff', danger: '#d0679d', success: '#5de4c7', warning: '#fffac2', pro: '#f087bd' },
   merged: '#f087bd',
   surfaces: ['#0f1117', '#14161e', '#171922', '#1b1e28'],

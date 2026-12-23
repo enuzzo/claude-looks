@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'One Dark',
-  codeTheme: 'one-dark-pro',
   roles: { accent: '#61afef', danger: '#e06c75', success: '#98c379', warning: '#e5c07b', pro: '#c678dd' },
   merged: '#c678dd',
   surfaces: ['#13151a', '#1a1d22', '#21252b', '#282c34'],

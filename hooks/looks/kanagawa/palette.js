@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Kanagawa',
-  codeTheme: 'kanagawa-wave',
   roles: { accent: '#7e9cd8', danger: '#e46876', success: '#98bb6c', warning: '#e6c384', pro: '#957fb8' },
   merged: '#957fb8',
   surfaces: ['#09090f', '#111119', '#15151e', '#1a1a24'],

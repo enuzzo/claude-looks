@@ -6,7 +6,6 @@ import { editorColors } from '../editor.js'
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Night Owl',
-  codeTheme: 'night-owl',
   roles: { accent: '#82aaff', danger: '#ff5874', success: '#22da6e', warning: '#ffcb8b', pro: '#c792ea' },
   merged: '#c792ea',
   surfaces: ['#010e1a', '#011627', '#061f33', '#0b253a'],

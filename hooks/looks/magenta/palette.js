@@ -1,9 +1,11 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // A plum-black night with the hot magenta netmilk.ch uses on dark, and its lime for what went well.
 export const { theme, problems } = makeColors({
   label: 'Magenta',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#ff4fc8', danger: '#ff6f6f', success: '#b9e234', warning: '#ffb84d', pro: '#8fa8ff' },
   dark: {
     gray: {

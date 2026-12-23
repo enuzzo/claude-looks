@@ -1,9 +1,11 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // A meadow after dark: green-black grays, the warm yellow of fireflies for the accent.
 export const { theme, problems } = makeColors({
   label: 'Lucciole',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { accent: '#ffd84a', danger: '#ff7f6b', success: '#a2dd6e', warning: '#ffa857', pro: '#8fd8c4' },
   dark: {
     gray: {

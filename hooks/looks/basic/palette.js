@@ -1,4 +1,5 @@
 import { makeColors } from '../../make-colors.js'
+import { DARK_CODE } from '../dark-code.js'
 
 // An 8-bit home computer of the C64 kind: the screen's blue taken down for hours of work, its
 // light-blue type as the accent, the other roles from its sixteen colours, lifted to read. By day the
@@ -9,6 +10,7 @@ const git = { added: '#a9ff9f', removed: '#f0959a', modified: '#edf171', merged:
 export const { theme, problems } = makeColors({
   label: 'Basic',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles,
   dark: {
     gray: {
@@ -29,6 +31,7 @@ export const { theme, problems } = makeColors({
 export const { theme: dayTheme, problems: dayProblems } = makeColors({
   label: 'Basic (day)',
   only: 'dark',
+  codeTheme: { dark: DARK_CODE },
   roles: { ...roles, accent: '#aeabff', danger: '#f6a5a9', pro: '#dfb0ea' },
   dark: {
     gray: {
