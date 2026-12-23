@@ -9,8 +9,8 @@ export const palette = {
   codeTheme: 'kanagawa-wave',
   roles: { accent: '#7e9cd8', danger: '#e46876', success: '#98bb6c', warning: '#e6c384', pro: '#957fb8' },
   merged: '#957fb8',
-  surfaces: ['#111117', '#16161d', '#1a1a22', '#1f1f28'],
-  text: ['#eae7d6', '#c8c093', '#a09e90'],
+  surfaces: ['#09090f', '#111119', '#15151e', '#1a1a24'],
+  text: ['#f7f5ea', '#c8c093', '#a09e90'],
   words: '#dcd7ba',
 }
 

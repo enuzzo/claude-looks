@@ -1,16 +1,16 @@
 import { editorColors } from '../editor.js'
 
 // Monokai, as VS Code ships it (MIT).
-// Its accents and words as published; the page goes darker than the original, for working at night, and
-// the app's strongest text a little lighter, since the borders are drawn from it.
+// Its accents and words as published. The page is the owner's: a very dark petrol blue in place of the brown, with the quieter texts to match, almost black.
+// The app's strongest text is a little lighter than the words, since the borders are drawn from it.
 /** @type {import('../editor.js').EditorPalette} */
 export const palette = {
   label: 'Monokai',
   codeTheme: 'monokai',
   roles: { accent: '#66d9ef', danger: '#f92672', success: '#a6e22e', warning: '#fd971f', pro: '#ae81ff' },
   merged: '#ae81ff',
-  surfaces: ['#131411', '#191a17', '#1e1f1c', '#272822'],
-  text: ['#f8f8f2', '#cfcfc2', '#a09c86'],
+  surfaces: ['#040e15', '#08161f', '#0d1d28', '#142936'],
+  text: ['#f8f8f2', '#c2ced4', '#879eaa'],
   words: '#f8f8f2',
 }
 

@@ -7,7 +7,7 @@ export default {
   id: 'tokyo',
   label: 'Tokyo',
   family: 'editor',
-  description: 'Tokyo Night on its deepest ink: blue accent, cyan headings, a plain page behind.',
+  description: 'Tokyo Night on navy, almost black: blue accent, cyan headings, a plain page behind.',
   problems,
   args: {
     colors: theme,

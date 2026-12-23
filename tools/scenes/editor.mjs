@@ -41,8 +41,8 @@ const signs = {
     }
     return strokes(marks, 'round')
   },
-  monokai: () => strokes([{ d: 'M300 356h13', w: 25, fill: '#e6db74', a: 0.55 }])
-    + strokes(Array.from({ length: 14 }, (_, r) => ({ d: `M300 ${396 + r * 36}q4.5 -8 9 -3t9 -3`, w: 2.2, fill: '#75715e', a: 0.75 })), 'round'),
+  monokai: () => strokes([{ d: 'M300 356h13', w: 25, fill: '#66d9ef', a: 0.5 }])
+    + strokes(Array.from({ length: 14 }, (_, r) => ({ d: `M300 ${396 + r * 36}q4.5 -8 9 -3t9 -3`, w: 2.2, fill: '#4f7688', a: 0.75 })), 'round'),
   nightowl: () => pixels([
     '.b..........b.',
     '.bb........bb.',

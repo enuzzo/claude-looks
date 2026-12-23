@@ -7,12 +7,12 @@ export default {
   id: 'monokai',
   label: 'Monokai',
   family: 'editor',
-  description: 'The classic warm black, darker than the original: cyan accent, green headings, the tildes of an empty vim buffer standing still on the left.',
+  description: 'The classic colors on petrol blue, almost black: cyan accent, green headings, the tildes of an empty vim buffer standing still on the left.',
   problems,
   args: {
     colors: theme,
-    backdrop: { id: 'monokai', glass: { blur: 4, tint: '#131411', opacity: 0.5 } },
-    style: editorStyle(palette, { heading: '#a6e22e', edge: '#e6db74' }),
+    backdrop: { id: 'monokai', glass: { blur: 4, tint: '#040e15', opacity: 0.5 } },
+    style: editorStyle(palette, { heading: '#a6e22e', edge: '#66d9ef' }),
   },
   scene: {
     source: SCENE,
